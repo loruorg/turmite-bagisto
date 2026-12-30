@@ -1,0 +1,7 @@
+/vendor/
+/node_modules/
+/composer.lock
+/tests/e2e/node_modules/
+/tests/e2e/package-lock.json
+.phpunit.cache/
+.DS_Store

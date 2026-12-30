@@ -1,0 +1,14 @@
+# Run it in the folder of a Bagisto that has this package: tests/phpstan.sh
+includes:
+    - vendor/larastan/larastan/extension.neon
+parameters:
+    level: 6
+    paths:
+        - vendor/turmite/bagisto-payment/src
+    excludePaths:
+        - vendor/turmite/bagisto-payment/src/resources
+    # The models of Bagisto have no property types. Larastan reads them from the migrations.
+    databaseMigrationsPath:
+        - packages/Webkul/Checkout/src/Database/Migrations
+        - packages/Webkul/Core/src/Database/Migrations
+        - packages/Webkul/Sales/src/Database/Migrations

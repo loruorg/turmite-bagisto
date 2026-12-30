@@ -1,0 +1,66 @@
+{
+  "name": "turmite/bagisto-payment",
+  "description": "Crypto payment method for Bagisto: take Bitcoin, Monero, USDT, USDC and more in your shop through your own Turmite server, a free self-hosted payment gateway",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "bagisto",
+    "bagisto-extension",
+    "bagisto-payment",
+    "laravel",
+    "turmite",
+    "crypto-payments",
+    "payment-gateway",
+    "bitcoin",
+    "monero",
+    "usdt",
+    "usdc"
+  ],
+  "homepage": "https://turmite.com/docs/bagisto/",
+  "authors": [
+    {
+      "name": "Turmite",
+      "email": "contact@turmite.com",
+      "homepage": "https://turmite.com"
+    }
+  ],
+  "support": {
+    "email": "contact@turmite.com",
+    "issues": "https://github.com/loruorg/turmite-bagisto/issues",
+    "source": "https://github.com/loruorg/turmite-bagisto",
+    "docs": "https://turmite.com/docs/bagisto/"
+  },
+  "require": {
+    "php": "^8.4",
+    "laravel/framework": "^13.0",
+    "turmite/sdk": "^1.0"
+  },
+  "require-dev": {
+    "laravel/pint": "^1.24",
+    "phpunit/phpunit": "^12.5 || ^13.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Turmite\\Bagisto\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Turmite\\Bagisto\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Turmite\\Bagisto\\TurmiteServiceProvider"
+      ]
+    }
+  },
+  "scripts": {
+    "lint": "pint --test",
+    "test": "phpunit"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}

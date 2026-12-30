@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.4", "8.5"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: composer validate --strict
+      - run: composer install --no-interaction --no-progress
+      - run: composer lint
+      - run: composer test
+
+  analyse:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: package
+      - uses: actions/checkout@v7
+        with:
+          repository: bagisto/bagisto
+          ref: v2.5.3
+          path: bagisto
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          coverage: none
+      - name: Install the package in Bagisto, as a shop does
+        working-directory: bagisto
+        run: |
+          composer config repositories.turmite '{"type": "path", "url": "../package", "options": {"symlink": false}}'
+          composer require --no-interaction --no-progress --no-scripts turmite/bagisto-payment:@dev
+          composer require --dev --no-interaction --no-progress --no-scripts larastan/larastan:^3.9
+      - run: package/tests/phpstan.sh bagisto
+
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: git archive --format=zip --prefix=bagisto-payment/ -o bagisto-payment.zip HEAD
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bagisto-payment
+          path: bagisto-payment.zip
+          if-no-files-found: error
