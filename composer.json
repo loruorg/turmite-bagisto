@@ -26,8 +26,8 @@
   ],
   "support": {
     "email": "contact@turmite.com",
-    "issues": "https://github.com/loruorg/turmite-bagisto/issues",
-    "source": "https://github.com/loruorg/turmite-bagisto",
+    "issues": "https://github.com/turmitehq/turmite-bagisto/issues",
+    "source": "https://github.com/turmitehq/turmite-bagisto",
     "docs": "https://turmite.com/docs/bagisto/"
   },
   "require": {

@@ -6,7 +6,7 @@
 #   shop.sh artisan ... run a command
 #   shop.sh down        remove the container and its data
 #
-# Settings: SDK (folder of a checkout of loruorg/turmite-php), SHOP_NAME (default tm-bagisto), SHOP_PORT (default 18530), BAGISTO (default 2.5.3).
+# Settings: SDK (folder of a checkout of turmitehq/turmite-php), SHOP_NAME (default tm-bagisto), SHOP_PORT (default 18530), BAGISTO (default 2.5.3).
 # Bagisto gets SHOP_PORT, and MySQL gets the next port.
 set -euo pipefail
 
@@ -31,7 +31,7 @@ refresh() {
 
 case ${1:-} in
 up)
-	: "${SDK:?Set SDK to the folder of a checkout of loruorg/turmite-php}"
+	: "${SDK:?Set SDK to the folder of a checkout of turmitehq/turmite-php}"
 	"$0" down
 	docker run -d --label fleet=1 --name "$NAME" --network host -e APP_URL="$SITE" -e APP_TIMEZONE=UTC -e DB_PORT=$((PORT + 1)) \
 		-e BROADCAST_CONNECTION=log -e SCHEDULER_AUTOSTART=false --entrypoint bash "webkul/bagisto:$VERSION" -c \

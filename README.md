@@ -56,4 +56,4 @@ Connect the shop to a Turmite server with `TURMITE_MODE=testnet` and pay an orde
 
 ## License
 
-[MIT](LICENSE). The source of the server is in [loruorg/turmite](https://github.com/loruorg/turmite).
+[MIT](LICENSE). The source of the server is in [turmitehq/turmite](https://github.com/turmitehq/turmite).

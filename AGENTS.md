@@ -16,7 +16,7 @@ makes the Bagisto invoice when a signed IPN arrives. The API client and the sign
 
 - `composer install`, then `composer lint` and `composer test`
 - `tests/phpstan.sh DIR`, where DIR has a Bagisto with this package and larastan. The CI job `analyse` has the commands.
-- End to end, on a Linux host with Docker and Node. `SDK` is the folder of a checkout of loruorg/turmite-php:
+- End to end, on a Linux host with Docker and Node. `SDK` is the folder of a checkout of turmitehq/turmite-php:
 
   ```sh
   cd tests/e2e
